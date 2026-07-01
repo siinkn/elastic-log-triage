@@ -1,0 +1,45 @@
+elasticsearch:
+  url: "http://YOUR_ELASTICSEARCH_URL"
+# Ignored if ES_URL environment variable is set.
+  
+  index: ""
+
+  # Log fields
+  timestamp_field: "@timestamp"
+  message_field: "YOUR_MESSAGE_FILED.keyword"
+
+  # Optional filters (leave empty to disable)
+  service_field: ""
+  level_field: ""
+  level_values: []
+
+  # Query settings
+  top_n: 25
+  timezone: "UTC"
+  verify_tls: false
+
+
+# Service -> Elasticsearch index pattern
+services:
+  service_a: "Service_a_Index_name-*"
+  service_b: "service_b_Index_name-*"
+
+window:
+  default_hours: 2
+
+
+threshold:
+  # simple_pct | hybrid | poisson
+  mode: hybrid
+
+  # Minimum percentage increase
+  pct_increase: 30
+
+  # Minimum absolute increase
+  min_abs_delta: 10
+
+  # Minimum occurrences for a new message
+  min_new_count: 1
+
+  # Used only in poisson mode
+  poisson_z: 3.0
